@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Sanad dan Matan Hadits tentang Fitnah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b1d3a;
+    --bg2: #13305e;
+    --card: rgba(255,255,255,0.06);
+    --line: rgba(255,255,255,0.14);
+    --text: #f2f5fb;
+    --muted: #b9c6dd;
+    --lime: #d4e83a;
+    --aqua: #7ee6e0;
+    --gold: #f5d27a;
+    --coral: #f08a78;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) { color-scheme: dark; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* Latar belakang tetap sama: warna dasar + gradien radial hero, dibuat tetap (fixed) */
+  html { background: var(--bg); }
+  html, body { color: var(--text); font-family: "Lato", system-ui, sans-serif; }
+  body { overflow-x: hidden; background: transparent; position: relative; }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background: radial-gradient(circle at 80% 20%, #1f4a8a 0%, var(--bg) 60%);
+  }
+  #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+  h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
+
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: linear-gradient(90deg, var(--aqua), var(--lime)); z-index: 50; box-shadow: 0 0 12px rgba(212,232,58,.6); }
+
+  section { min-height: 100vh; padding: 96px 8vw; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .eyebrow { color: var(--lime); font-weight: 700; letter-spacing: .15em; text-transform: uppercase; font-size: .85rem; margin-bottom: 14px; }
+  .title { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.15; margin-bottom: 32px; max-width: 900px; }
+  .word { display: inline-block; opacity: 0; transform: translateY(30px); margin-right: .25em; }
+  p.lead { font-size: 1.15rem; color: var(--muted); max-width: 760px; line-height: 1.7; }
+
+  /* HERO */
+  .hero { overflow: hidden; }
+  .hero h1 { font-size: clamp(2.4rem, 7vw, 5rem); line-height: 1.1; max-width: 950px; }
+  .hero .meta { margin-top: 36px; color: var(--muted); line-height: 1.8; opacity: 0; }
+  .hero .meta strong { color: var(--text); }
+  .hero .lead { opacity: 0; }
+  .hero .eyebrow { opacity: 0; }
+  .scroll-hint { position: absolute; bottom: 32px; left: 8vw; color: var(--muted); font-size: .9rem; }
+  .scroll-hint span { display: inline-block; animation: bounce 1.8s ease-in-out infinite; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; z-index: 0; opacity: .55; }
+  .orb.o1 { width: 340px; height: 340px; background: #2f6fd1; top: 8%; right: 6%; animation: drift1 16s ease-in-out infinite; }
+  .orb.o2 { width: 260px; height: 260px; background: #7ee6e0; bottom: 10%; right: 28%; opacity: .25; animation: drift2 20s ease-in-out infinite; }
+  .orb.o3 { width: 200px; height: 200px; background: #d4e83a; top: 45%; left: 4%; opacity: .14; animation: drift1 24s ease-in-out infinite reverse; }
+  .hero > *:not(.orb) { position: relative; z-index: 1; }
+  .hero .scroll-hint { z-index: 1; }
+
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px; backdrop-filter: blur(6px); transition: box-shadow .3s, border-color .3s;
+    transform-style: preserve-3d; will-change: transform;
+  }
+  .card:hover { box-shadow: 0 14px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(126,230,224,.25); border-color: rgba(126,230,224,.35); }
+  .card h3 { font-size: 1.35rem; margin-bottom: 12px; color: var(--lime); }
+  .card ul { padding-left: 18px; color: var(--muted); line-height: 1.75; }
+  .card p { color: var(--muted); line-height: 1.7; }
+  .card .tag { color: var(--aqua); font-weight: 700; font-size: .9rem; margin-bottom: 8px; display: block; }
+  .card .shine { position: absolute; inset: 0; border-radius: 18px; pointer-events: none; opacity: 0; transition: opacity .4s; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(126,230,224,.13), transparent 40%); }
+  .card:hover .shine { opacity: 1; }
+  .card { position: relative; }
+
+  .step { display: flex; gap: 20px; align-items: flex-start; }
+  .num { flex: 0 0 52px; height: 52px; border-radius: 50%; background: var(--lime); color: #0b1d3a; font-weight: 700; display: grid; place-items: center; font-size: 1.2rem; box-shadow: 0 0 0 0 rgba(212,232,58,.5); animation: ring 2.8s ease-out infinite; }
+
+  .arab { font-size: 1.8rem; line-height: 2.2; direction: rtl; text-align: right; color: var(--aqua); font-family: "Amiri", "Traditional Arabic", serif; }
+  .arab .aw { display: inline-block; }
+  .hadith-box { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 32px; position: relative; overflow: hidden; }
+  .hadith-box::after { content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(126,230,224,.09), transparent); transform: skewX(-18deg); animation: sweep 6s ease-in-out infinite; pointer-events: none; }
+  .hadith-box .sub { color: var(--muted); line-height: 1.8; margin-top: 16px; }
+  .hadith-box .matan { margin-top: 18px; font-size: 1.1rem; line-height: 1.75; }
+  .hadith-box .src { color: var(--lime); font-weight: 700; margin-top: 16px; display: block; }
+
+  .node { background: var(--card); border: 1px solid var(--line); padding: 14px 22px; border-radius: 12px; font-weight: 700; min-width: 240px; text-align: center; }
+  .node.hl { background: var(--aqua); color: #0b1d3a; border-color: transparent; animation: glow 2.6s ease-in-out infinite; }
+  .node.lime { background: var(--lime); color: #0b1d3a; border-color: transparent; animation: glow 2.6s ease-in-out infinite; }
+
+  .lanes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 820px; }
+
+  .status { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .status .card h3 { font-size: 1.8rem; }
+
+  .case-quote { font-size: 1.2rem; line-height: 1.7; color: var(--text); border-left: 4px solid var(--coral); padding-left: 20px; margin-bottom: 28px; }
+
+  .takeaway li { list-style: none; }
+  .takeaway ol { display: flex; flex-direction: column; gap: 22px; }
+
+  .end { text-align: center; align-items: center; }
+  .end .save-box { margin-top: 28px; border: 1px solid var(--line); border-radius: 14px; padding: 20px 28px; max-width: 760px; color: var(--muted); line-height: 1.7; background: var(--card); }
+
+  /* POHON SANAD */
+  .tree { display: flex; flex-direction: column; align-items: center; width: 100%; }
+  .tree .link { width: 2px; height: 24px; background: linear-gradient(var(--aqua), rgba(126,230,224,.3)); transform-origin: top; position: relative; overflow: visible; }
+  .tree .link::after { content: ""; position: absolute; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 10px var(--aqua); top: 0; animation: travel 2.2s linear infinite; }
+  .branches { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; width: 100%; max-width: 820px; padding: 24px 0; }
+  .branches::before, .branches::after { content: ""; position: absolute; left: 25%; right: 25%; height: 2px; background: var(--aqua); transform-origin: center; }
+  .branches::before { top: 0; }
+  .branches::after { bottom: 0; }
+  .branch { position: relative; display: flex; flex-direction: column; align-items: center; }
+  .branch::before, .branch::after { content: ""; position: absolute; left: 50%; width: 2px; height: 24px; background: var(--aqua); }
+  .branch::before { top: -24px; }
+  .branch::after { bottom: -24px; }
+  .tree .node { min-width: 240px; }
+  .branch .node { min-width: 0; width: 100%; text-align: center; }
+  .branch .link { background: linear-gradient(var(--aqua), rgba(126,230,224,.3)); }
+  .branch .link::after { display: none; }
+
+  /* AKTIVITAS */
+  .pill { font: inherit; color: var(--text); text-align: center; cursor: pointer; width: 100%; appearance: none; }
+  .pill h3 { margin: 0; font-size: 1.4rem; transition: letter-spacing .3s; }
+  .pill:hover h3 { letter-spacing: .04em; }
+  .pill.active { outline: 2px solid var(--lime); outline-offset: 3px; }
+  .act-list { display: flex; flex-direction: column; gap: 16px; }
+  .act-item .pill { display: block; }
+  .act-panel { margin-top: 8px; padding: 18px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .act-panel p { color: var(--muted); line-height: 1.75; }
+
+  .reveal-line { display: block; }
+
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-40px,30px) scale(1.08); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0); } 50% { transform: translate(50px,-30px); } }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(212,232,58,.45); } 70%,100% { box-shadow: 0 0 0 14px rgba(212,232,58,0); } }
+  @keyframes glow { 0%,100% { box-shadow: 0 0 0 0 rgba(126,230,224,.35); } 50% { box-shadow: 0 0 22px 2px rgba(126,230,224,.35); } }
+  @keyframes sweep { 0% { left: -40%; } 60%,100% { left: 130%; } }
+  @keyframes travel { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+  .clickable { cursor: pointer; transition: color .3s; }
+  .clickable:hover { color: var(--lime); }
+  .ask { margin: 28px auto 0; max-width: 680px; width: 100%; text-align: left; }
+  .ask [hidden] { display: none !important; }
+  .bubble { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; font-size: 1.15rem; line-height: 1.7; min-height: 4em; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--aqua); margin-left: 3px; vertical-align: middle; animation: blink 1s steps(1) infinite; }
+  .choices { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+  .choice { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 20px; text-align: left; cursor: pointer; transition: border-color .25s, background .25s, transform .2s; }
+  .choice:hover { border-color: rgba(126,230,224,.5); transform: translateX(4px); }
+  .choice.active { border-color: var(--lime); background: rgba(212,232,58,.1); }
+  .reply { margin-top: 20px; line-height: 1.7; min-height: 1.7em; }
+  .quote { margin-top: 28px; padding: 24px 28px; border-left: 4px solid var(--gold); background: var(--card); border-radius: 14px; }
+  .quote .quote-arab { font-size: 1.6rem; line-height: 2; text-align: right; }
+  .quote .quote-id { color: var(--muted); line-height: 1.7; margin-top: 8px; }
+  .quote .src { color: var(--gold); font-weight: 700; display: block; margin-top: 10px; }
+  .q-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 28px; margin-bottom: 18px; text-align: center; }
+  .q-card .arab { text-align: center; font-size: 1.7rem; }
+  .q-tr { color: var(--muted); line-height: 1.7; margin-top: 8px; }
+  .q-card .src { display: block; margin-top: 10px; }
+  .tree.pending > * { opacity: 0; }
+  .clickable::after { content: '👆 Klik'; display: inline-block; margin-left: 14px; vertical-align: middle; font-family: 'Lato', system-ui, sans-serif; font-size: .9rem; font-weight: 700; letter-spacing: 0; padding: 6px 14px; border-radius: 999px; background: var(--lime); color: #0b1d3a; animation: nudge 1.8s ease-in-out infinite; }
+  .clickable.done::after { display: none; }
+  @keyframes nudge { 0%,100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (max-width: 720px) {
+    .branch .node { font-size: .8rem; padding: 10px; }
+    section { padding: 80px 6vw; }
+    .lanes { grid-template-columns: 1fr; }
+    .orb.o1 { width: 220px; height: 220px; }
+    .orb.o2 { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<div class="progress" id="progress"></div>
+
+<!-- 1. HERO -->
+<section class="hero" id="hero">
+  <div class="orb o1"></div>
+  <div class="orb o2"></div>
+  <div class="orb o3"></div>
+  <div class="eyebrow">Studi Al-Qur'an dan Hadits</div>
+  <h1 class="title" data-split>Sanad dan Matan Hadits tentang Fitnah</h1>
+  <p class="lead">Studi atas HR. Al-Bukhari no. 7081, latar belakang kodifikasi hadits, dan penerapan tabayyun di media sosial.</p>
+  <div class="meta">
+    <strong>Dosen Pengampu:</strong> Ahmad Tsarwat, Lc.<br />
+    <strong>Kelompok:</strong> Nabiel Alsyabillah Zahran (701260331), Riska Angriani (701260338), Dino Aminata (701260344), Rassya Alma'arif (701260347), Ading Fadhlur Rohman (701260316)<br />
+    Sistem Informasi, Fakultas Sains dan Teknologi · UIN Sultan Thaha Saifuddin Jambi · 2026
+  </div>
+  <div class="scroll-hint"><span>Scroll untuk melanjutkan ↓</span></div>
+</section>
+
+<!-- 2. LATAR BELAKANG -->
+<section>
+  <div class="eyebrow">01</div>
+  <h2 class="title" data-split>Latar Belakang</h2>
+  <div class="grid">
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <div class="num" style="margin-bottom:16px">1</div>
+      <h3>Hadits adalah sumber hukum kedua</h3>
+      <p>Ulama menyaring hadits lewat penelitian sanad (rangkaian perawi) dan matan (isi teks).</p>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <div class="num" style="margin-bottom:16px">2</div>
+      <h3>Tanpa penelitian, agama rawan dipalsukan</h3>
+      <p>Siapa pun bisa menyandarkan ucapannya kepada Nabi صلى الله عليه وسلم.</p>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <div class="num" style="margin-bottom:16px">3</div>
+      <h3>HR. Al-Bukhari no. 7081 sangat relevan</h3>
+      <p>Di era media sosial, fitnah berupa kabar bohong, ujaran kebencian, dan provokasi menyebar lebih cepat dari zaman mana pun.</p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:32px;font-style:italic">Fokus kajian: sanad, status, kodifikasi, pembatasan penulisan, dan tabayyun di media sosial.</p>
+</section>
+
+<!-- 3. TEKS HADITS -->
+<section>
+  <div class="eyebrow">02</div>
+  <h2 class="title" data-split>Teks dan Makna Hadits</h2>
+  <div class="hadith-box" data-card>
+    <div class="arab sanad-arab">حَدَّثَنَا مُحَمَّدُ بْنُ عُبَيْدِ اللَّهِ، حَدَّثَنَا إِبْرَاهِيمُ بْنُ سَعْدٍ، عَنْ أَبِيهِ، عَنْ أَبِي سَلَمَةَ بْنِ عَبْدِ الرَّحْمَنِ، عَنْ أَبِي هُرَيْرَةَ. قَالَ إِبْرَاهِيمُ: وَحَدَّثَنِي صَالِحُ بْنُ كَيْسَانَ، عَنِ ابْنِ شِهَابٍ، عَنْ سَعِيدِ بْنِ الْمُسَيِّبِ، عَنْ أَبِي هُرَيْرَةَ، قَالَ: قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم:</div>
+    <div class="arab">سَتَكُونُ فِتَنٌ، الْقَاعِدُ فِيهَا خَيْرٌ مِنَ الْقَائِمِ، وَالْقَائِمُ فِيهَا خَيْرٌ مِنَ الْمَاشِي، وَالْمَاشِي فِيهَا خَيْرٌ مِنَ السَّاعِي، مَنْ تَشَرَّفَ لَهَا تَسْتَشْرِفْهُ، فَمَنْ وَجَدَ مَلْجَأً أَوْ مَعَاذًا فَلْيَعُذْ بِهِ</div>
+    <p class="sub"><strong>Terjemah sanad:</strong> Telah menceritakan kepada kami Muhammad bin Ubaidillah, dari Ibrahim bin Sa'd, dari ayahnya, dari Abu Salamah bin Abdurrahman, dari Abu Hurairah. Ibrahim berkata: dan telah menceritakan kepadaku Shalih bin Kaisan, dari Ibnu Syihab, dari Sa'id bin Al-Musayyab, dari Abu Hurairah, ia berkata: Rasulullah shallallahu 'alaihi wa sallam bersabda:</p>
+    <p class="matan"><strong>Terjemah matan:</strong> "Akan terjadi fitnah-fitnah, di mana orang yang duduk di dalamnya lebih baik daripada yang berdiri, yang berdiri lebih baik daripada yang berjalan, dan yang berjalan lebih baik daripada yang berlari. Siapa yang menampakkan diri kepadanya, fitnah itu akan menyeretnya. Maka siapa yang mendapati tempat berlindung atau tempat bernaung darinya, hendaklah ia berlindung di sana."</p>
+    <span class="src">HR. Al-Bukhari no. 7081</span>
+  </div>
+  <p class="lead" style="margin-top:20px;font-size:.95rem">Klik setiap posisi di bawah untuk melihat maknanya.</p>
+  <div class="act-list" id="hadith-acts" style="margin-top:16px">
+    <div class="act-item">
+      <button class="card pill" data-act="duduk" aria-expanded="false"><div class="shine"></div><h3 style="color:var(--aqua)">Duduk</h3></button>
+      <div class="act-panel" hidden><p>Orang yang duduk lebih baik daripada yang berdiri karena ia belum terlibat dan belum terlihat oleh fitnah. Ia tidak bergerak mengikuti arus, sehingga paling aman dari terseret. Di media sosial, ini seperti menahan diri: tidak langsung ikut membagikan atau berkomentar, dan memeriksa kabar dulu.</p></div>
+    </div>
+    <div class="act-item">
+      <button class="card pill" data-act="berdiri" aria-expanded="false"><div class="shine"></div><h3 style="color:var(--lime)">Berdiri</h3></button>
+      <div class="act-panel" hidden><p>Orang yang berdiri lebih berisiko daripada yang duduk karena ia sudah mulai terlihat dan lebih dekat dengan pusat fitnah. Ia belum bergerak, tetapi mudah tertarik untuk ikut. Namun ia masih lebih baik daripada yang berjalan, karena belum melangkah masuk ke dalam fitnah. Di media sosial, ini seperti membaca kabar lalu mulai tergoda untuk berkomentar.</p></div>
+    </div>
+    <div class="act-item">
+      <button class="card pill" data-act="berjalan" aria-expanded="false"><div class="shine"></div><h3 style="color:var(--gold)">Berjalan</h3></button>
+      <div class="act-panel" hidden><p>Orang yang berjalan lebih berisiko daripada yang berdiri karena ia sudah bergerak masuk ke dalam fitnah. Ia tidak lagi sekadar melihat, tetapi ikut melangkah, sehingga lebih mudah terbawa arus. Namun ia masih lebih baik daripada yang berlari, karena belum bergerak secepat itu dan masih punya waktu untuk berhenti. Di media sosial, ini seperti ikut menyebarkan kabar atau berdebat di kolom komentar.</p></div>
+    </div>
+    <div class="act-item">
+      <button class="card pill" data-act="berlari" aria-expanded="false"><div class="shine"></div><h3 style="color:var(--coral)">Berlari</h3></button>
+      <div class="act-panel" hidden><p>Orang yang berlari paling berisiko karena ia paling terlibat dan paling cepat terseret. Ia bergerak tanpa memperlambat diri untuk berpikir, sehingga kemungkinan terbawa fitnah paling besar. Di media sosial, ini seperti buru-buru membagikan kabar tanpa memeriksa sumbernya.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. OBJEK PENELITIAN -->
+<section>
+  <div class="eyebrow">03</div>
+  <h2 class="title" data-split>Objek Penelitian Hadits</h2>
+  <div class="grid">
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3>Kritik sanad</h3>
+      <ul>
+        <li>Ketersambungan sanad (ittishal)</li>
+        <li>Keadilan perawi ('adalah)</li>
+        <li>Hafalan dan ketelitian (dhabth)</li>
+        <li>Bebas dari syadz dan 'illat</li>
+      </ul>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--aqua)">Kritik matan</h3>
+      <ul>
+        <li>Sesuai dengan Al-Qur'an</li>
+        <li>Sesuai hadits yang lebih kuat</li>
+        <li>Sesuai akal sehat dan fakta sejarah</li>
+        <li>Tidak janggal secara bahasa</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead" style="margin:36px 0 16px;color:var(--lime);font-weight:700">Objek penelitian pada HR. 7081</p>
+  <div class="grid">
+    <div class="card" data-card><div class="shine"></div><p>Dua jalur sanad menuju Abu Hurairah</p></div>
+    <div class="card" data-card><div class="shine"></div><p>Lafaz penerimaan dan tahwil</p></div>
+    <div class="card" data-card><div class="shine"></div><p>Matan nubuwwat yang berjenjang</p></div>
+    <div class="card" data-card><div class="shine"></div><p>Kata kunci: fitnah, tasyarraf, ma'adz</p></div>
+  </div>
+</section>
+
+<!-- 5. JALUR SANAD -->
+<section>
+  <div class="eyebrow">04</div>
+  <h2 class="title clickable" id="sanad-title" data-split>Jalur Sanad</h2>
+  <div class="tree">
+    <div class="node" data-card>Al-Bukhari</div>
+    <div class="link"></div>
+    <div class="node" data-card>Muhammad bin Ubaidillah</div>
+    <div class="link"></div>
+    <div class="node" data-card>Ibrahim bin Sa'd</div>
+    <div class="link"></div>
+    <div class="branches">
+      <div class="branch">
+        <div class="node" style="background:var(--coral);color:#0b1d3a;border-color:transparent" data-card>Jalur 1</div>
+        <div class="link"></div>
+        <div class="node" data-card>Sa'd bin Ibrahim</div>
+        <div class="link"></div>
+        <div class="node" data-card>Abu Salamah bin Abdurrahman</div>
+      </div>
+      <div class="branch">
+        <div class="node hl" data-card>Jalur 2</div>
+        <div class="link"></div>
+        <div class="node" data-card>Shalih bin Kaisan</div>
+        <div class="link"></div>
+        <div class="node" data-card>Ibnu Syihab Az-Zuhri</div>
+        <div class="link"></div>
+        <div class="node" data-card>Sa'id bin Al-Musayyab</div>
+      </div>
+    </div>
+    <div class="link"></div>
+    <div class="node hl" data-card>Abu Hurairah</div>
+    <div class="link"></div>
+    <div class="node lime" data-card>Rasulullah صلى الله عليه وسلم</div>
+  </div>
+  <p class="lead" style="margin-top:20px;font-size:.95rem">Panah: murid → guru</p>
+  <p class='lead hint' id='tree-hint' style='font-size:.95rem'>Klik judul di atas untuk menurunkan jalur sanad.</p>
+</section>
+
+<!-- 6. MEMAHAMI FITNAH -->
+<section>
+  <div class="eyebrow">05</div>
+  <h2 class="title" data-split>Memahami Fitnah di Era Digital</h2>
+  <div class="card" data-card style="margin-bottom:20px">
+    <div class="shine"></div>
+    <h3>Pengertian</h3>
+    <p>Fitnah adalah tuduhan atau kabar bohong tanpa bukti yang disebarkan untuk merusak nama baik seseorang. Dalam bahasa Arab, fitnah juga berarti ujian dan kekacauan, makna yang dipakai dalam HR. Al-Bukhari no. 7081.</p>
+  </div>
+  <div class="grid">
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--aqua)">Contoh</h3>
+      <ul><li>Hoaks dan tuduhan palsu di grup WhatsApp</li><li>Tangkapan layar yang diedit</li><li>Video atau suara deepfake</li><li>Ujaran kebencian dan provokasi</li></ul>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--gold)">Penyebab</h3>
+      <ul><li>Iri, dengki, dan dendam</li><li>Kepentingan politik atau ekonomi</li><li>Literasi digital rendah</li><li>Terbiasa membagikan tanpa memeriksa</li></ul>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--coral)">Dampak</h3>
+      <ul><li>Nama baik rusak, korban tertekan secara mental</li><li>Perpecahan dan konflik di masyarakat</li><li>Hilangnya kepercayaan terhadap informasi</li><li>Pelaku dapat dijerat hukum (UU ITE)</li></ul>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3>Cara Menyikapi</h3>
+      <ul><li>Tabayyun: periksa kebenaran kabar (QS. Al-Hujurat: 6)</li><li>Cek sumber pertama dan buktinya</li><li>Tahan diri sebelum membagikan</li><li>Laporkan konten yang menyesatkan</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PERAWI 1 -->
+<section>
+  <div class="eyebrow">06</div>
+  <h2 class="title" data-split>Perawi dan Gurunya (1)</h2>
+  <div class="grid">
+    <div class="card" data-card><div class="shine"></div><h3>Abu Hurairah</h3><span class="tag">Sahabat · w. ±57–59 H</span><p><strong>Belajar:</strong> Madinah, Ahlus Shuffah di Masjid Nabawi</p><p><strong>Guru:</strong> Rasulullah langsung, Abu Bakar, Umar, Aisyah</p><p><em>Sahabat dengan riwayat terbanyak (±5.374 hadits)</em></p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Sa'id bin Al-Musayyab</h3><span class="tag">Tabi'in · w. ±94 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Umar, Utsman, Ali, Sa'd bin Abi Waqqash, dan terutama Abu Hurairah</p><p><em>Pemuka tabi'in, satu dari tujuh fuqaha Madinah</em></p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Abu Salamah bin Abdurrahman</h3><span class="tag">Tabi'in · w. ±94 atau 104 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Abu Hurairah, Aisyah, Ibnu Abbas, Ibnu Umar</p><p><em>Putra Abdurrahman bin Auf, tsiqah</em></p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Sa'd bin Ibrahim</h3><span class="tag">Tabi'in · w. ±125–127 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Abu Salamah, Anas bin Malik, dan tabi'in lain</p><p><em>Cucu Abdurrahman bin Auf, hakim Madinah, tsiqah</em></p></div>
+  </div>
+</section>
+
+<!-- 8. PERAWI 2 -->
+<section>
+  <div class="eyebrow">07</div>
+  <h2 class="title" data-split>Perawi dan Gurunya (2)</h2>
+  <div class="grid">
+    <div class="card" data-card><div class="shine"></div><h3>Ibnu Syihab Az-Zuhri</h3><span class="tag">Tabi'in · w. 124 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Sa'id bin Al-Musayyab, Urwah bin Az-Zubair, Salim bin Abdullah bin Umar</p><p><em>Ulama hadits besar, pelopor penghimpunan hadits</em></p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Shalih bin Kaisan</h3><span class="tag">Tabi'in kecil · w. ±140-an H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Urwah bin Az-Zubair, Az-Zuhri, Nafi'</p><p><em>Guru dan ahli fiqih, tsiqah</em></p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Ibrahim bin Sa'd</h3><span class="tag">w. ±183–185 H</span><p><strong>Belajar:</strong> Madinah, lalu Baghdad</p><p><strong>Guru:</strong> Ayahnya (Sa'd), Az-Zuhri, Shalih bin Kaisan</p><p><em>Tsiqah, dipakai Al-Bukhari dan Muslim</em></p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Muhammad bin Ubaidillah</h3><span class="tag">w. ±235 H</span><p><strong>Belajar:</strong> Madinah</p><p><strong>Guru:</strong> Ibrahim bin Sa'd</p><p><em>Guru Al-Bukhari, tsiqah</em></p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Al-Bukhari</h3><span class="tag">194–256 H</span><p><strong>Belajar:</strong> Bukhara; rihlah ke Makkah, Madinah, Basrah, Kufah, Baghdad, Mesir, Syam</p><p><strong>Guru:</strong> Muhammad bin Ubaidillah dan banyak ulama lain</p><p><em>Penyusun Al-Jami' Ash-Shahih</em></p></div>
+  </div>
+</section>
+
+<!-- 9. STATUS HADITS -->
+<section>
+  <div class="eyebrow">08</div>
+  <h2 class="title" data-split>Status Hadits</h2>
+  <div class="status">
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--lime)">SHAHIH</h3>
+      <span class="tag">Dari segi kualitas perawi</span>
+      <ul><li>Sanad bersambung sampai Nabi</li><li>Seluruh perawi tsiqah (adil dan dhabit)</li><li>Tanpa syadz dan 'illat</li><li>Juga dikeluarkan Imam Muslim: muttafaq 'alaih</li></ul>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--aqua)">AHAD</h3>
+      <span class="tag">Dari segi kuantitas perawi</span>
+      <ul><li>Diriwayatkan dari Abu Hurairah, tidak mutawatir</li><li>Syahid dari Abu Bakrah dan Sa'd bin Abi Waqqash</li><li>Ahad shahih: wajib diamalkan dan menjadi hujjah</li></ul>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--gold)">SELARAS</h3>
+      <span class="tag">Dari segi matan</span>
+      <ul><li>Tidak bertentangan dengan Al-Qur'an dan hadits shahih</li><li>Sejalan dengan perintah menjaga darah dan kehormatan Muslim</li><li>Nubuwwat terbukti: fitnah besar terjadi pada masa sahabat</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 10. TINJAUAN PERIWAYATAN -->
+<section>
+  <div class="eyebrow">09</div>
+  <h2 class="title" data-split>Tinjauan Periwayatan</h2>
+  <div class="grid">
+    <div class="card" data-card><div class="shine"></div><h3>Berpusat di Madinah</h3><p>Seluruh perawi berasal dari Madinah atau lama bermukim di sana. Madinah pusat hadits sejak masa Nabi, dengan pengajaran lewat hafalan dan talaqqi (bertemu langsung dengan guru).</p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Dua jalur terpisah</h3><p>Kedua jalur bertemu pada Abu Hurairah, namun masing-masing punya pembawa sendiri sampai Ibrahim bin Sa'd. Ini menunjukkan kehati-hatian dalam mencatat variasi jalur.</p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Ketelitian perawi</h3><p>Ibrahim bin Sa'd membedakan dua gurunya dengan jelas ketika berpindah jalur (tahwil), menandakan ia menjaga ketelitian penyebutan sumber.</p></div>
+    <div class="card" data-card><div class="shine"></div><h3>Penerimaan langsung</h3><p>Al-Bukhari memakai lafaz haddatsana yang menunjukkan penerimaan langsung, sehingga ketersambungan sanad terpenuhi. Hadits yang sama juga dikeluarkan Imam Muslim.</p></div>
+  </div>
+  <p class="lead" style="margin-top:28px;color:var(--aqua)">Az-Zuhri, pelopor kodifikasi hadits, ada di jalur kedua: hadits ini melewati tangan ulama kodifikasi generasi awal.</p>
+</section>
+
+<!-- 11. KODIFIKASI -->
+<section>
+  <div class="eyebrow">10</div>
+  <h2 class="title" data-split>Kodifikasi dan Penulisan</h2>
+  <div class="grid">
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3>Mengapa dikodifikasi?</h3>
+      <ul><li>Penghafal dari kalangan sahabat berangsur wafat</li><li>Wilayah Islam meluas, hadits tersebar dan bercampur</li><li>Muncul pemalsuan hadits bermotif politik dan mazhab</li><li>Ahli fiqih butuh rujukan tertulis</li></ul>
+      <p style="margin-top:16px;color:var(--aqua);font-weight:700">Umar bin Abdul Aziz memerintahkan ulama Madinah, termasuk Az-Zuhri, menghimpun hadits.</p>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3>Mengapa penulisan dibatasi?</h3>
+      <ul><li>Menjaga kemurnian Al-Qur'an agar tidak tercampur</li><li>Menjaga tradisi hafalan bangsa Arab</li><li>Penulis masih sedikit dan fokus pada wahyu</li><li>Mencegah catatan pribadi yang keliru</li></ul>
+      <p style="margin-top:16px;color:var(--aqua);font-weight:700">Dilonggarkan setelah Al-Qur'an terjaga.</p>
+    </div>
+  </div>
+  <div class="card" data-card style="margin-top:20px">
+    <div class="shine"></div>
+    <h3>Asbabul wurud</h3>
+    <p>Tidak ada sebab khusus yang tercatat. Hadits ini bagian dari peringatan umum Nabi tentang fitnah akhir zaman, yaitu konflik antarsesama Muslim ketika kebenaran dan kebatilan sulit dibedakan.</p>
+  </div>
+</section>
+
+<!-- 12. STUDI KASUS -->
+<section>
+  <div class="eyebrow">11</div>
+  <h2 class="title" data-split>Studi Kasus Deepfake</h2>
+  <div class="card" data-card style="margin-bottom:24px">
+    <div class="shine"></div>
+    <h3>Robocall suara palsu Presiden Biden (New Hampshire, Januari 2024)</h3>
+    <p>Sekitar 9.600 telepon otomatis bersuara mirip Biden mengimbau warga tidak ikut memilih di pemilihan pendahuluan. Suara dibuat dengan kloning suara AI dan nomor penelpon dipalsukan. FCC mendenda pembuatnya US$6 juta dan Lingo Telecom US$1 juta.</p>
+  </div>
+  <div class="grid">
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--coral)">Dengan konsep sanad</h3>
+      <ul><li>Sanad dipalsukan: suara mirip dan nomor palsu</li><li>Rantai penerima tak bisa memverifikasi (seperti perawi majhul)</li><li>Matan tidak sesuai fakta</li></ul>
+    </div>
+    <div class="card" data-card>
+      <div class="shine"></div>
+      <h3 style="color:var(--aqua)">Dengan konsep tabayyun</h3>
+      <ul><li>Tanya sumber pertama dan buktinya</li><li>Konfirmasi ke pihak resmi dan media kredibel</li><li>Periksa kejanggalan isi dan konteks</li><li>Tahan diri sebelum membagikan</li></ul>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:28px"><strong style="color:var(--lime)">Analogi hadits:</strong> yang langsung membagikan seperti "yang berlari", yang memverifikasi seperti "yang duduk". Kaitan ini bersifat analogi, bukan maksud langsung hadits.</p>
+</section>
+
+<!-- 13. KESIMPULAN -->
+<section>
+  <div class="eyebrow">12</div>
+  <h2 class="title" data-split>Kesimpulan dan Saran</h2>
+  <ol class="takeaway">
+    <li class="step" data-card><div class="num">1</div><p class="lead">Penelitian hadits mencakup kritik sanad dan matan; HR. 7081 melalui dua jalur menuju Abu Hurairah.</p></li>
+    <li class="step" data-card><div class="num">2</div><p class="lead">Mayoritas perawi berguru dan tinggal di Madinah, sanad bersambung.</p></li>
+    <li class="step" data-card><div class="num">3</div><p class="lead">Berstatus shahih dan muttafaq 'alaih, serta ahad dengan penguat dari sahabat lain.</p></li>
+    <li class="step" data-card><div class="num">4</div><p class="lead">Tanpa sebab khusus: peringatan umum Nabi tentang fitnah akhir zaman.</p></li>
+    <li class="step" data-card><div class="num">5</div><p class="lead">Pembatasan penulisan menjaga Al-Qur'an dan hafalan; kodifikasi dipelopori Az-Zuhri.</p></li>
+    <li class="step" data-card><div class="num">6</div><p class="lead">Kasus deepfake Biden menunjukkan sanad dan tabayyun tetap relevan di era AI.</p></li>
+  </ol>
+</section>
+
+<!-- 14. PENUTUP -->
+<section class="end">
+  <div class="eyebrow">Saran</div>
+  <h2 class='title clickable' id='thanks' data-split>Terima Kasih</h2>
+  <p class='lead hint' id='hint' style='margin-top:16px;font-size:.95rem'>Klik judul di atas untuk mulai.</p>
+  <div class='ask' id='ask' hidden>
+    <div class='q-card'><div class='arab'>وَالْفِتْنَةُ أَشَدُّ مِنَ الْقَتْلِ</div><p class='q-tr'>Dan fitnah itu lebih besar bahayanya dari pembunuhan.</p><span class='src'>QS. Al-Baqarah: 191</span></div>
+    <div class='q-card'><div class='arab'>وَالْفِتْنَةُ أَكْبَرُ مِنَ الْقَتْلِ</div><p class='q-tr'>Dan berbuat fitnah lebih besar (dosanya) daripada membunuh.</p><span class='src'>QS. Al-Baqarah: 217</span></div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ===== Latar partikel (warna palet asli: aqua, lime, gold) =====
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, DPR, particles = [];
+  const palette = ['126,230,224', '212,232,58', '245,210,122'];
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    const n = Math.min(70, Math.floor((W * H) / 22000));
+    particles = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .18, vy: (Math.random() - .5) * .18,
+      r: Math.random() * 1.6 + .6, c: palette[Math.floor(Math.random() * palette.length)],
+      a: Math.random() * .5 + .25
+    }));
+  }
+  function drawParticles() {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of particles) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+    }
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const a = particles[i], b = particles[j];
+        const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
+        if (d2 < 14000) {
+          ctx.strokeStyle = `rgba(126,230,224,${(1 - d2 / 14000) * .14})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    for (const p of particles) {
+      ctx.fillStyle = `rgba(${p.c},${p.a})`;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (!reduce) {
+    gsap.ticker.add(drawParticles);
+  } else {
+    drawParticles();
+  }
+
+  // ===== LENIS: smooth scroll, disinkronkan dengan ticker GSAP =====
+  gsap.registerPlugin(ScrollTrigger);
+  const lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  // ===== Progress bar =====
+  gsap.to('#progress', {
+    width: '100%', ease: 'none',
+    scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true }
+  });
+
+  // ===== Hero: intro bertahap =====
+  const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  heroTl.from('#hero .eyebrow', { opacity: 0, y: 12, duration: .6 })
+        .from('#hero .lead', { opacity: 0, y: 16, duration: .7 }, '-=.2')
+        .to('#hero .meta', { opacity: 1, duration: .8 }, '-=.3')
+        .from('.scroll-hint', { opacity: 0, duration: .8 }, '-=.2');
+  gsap.to('.orb.o1', { scale: 1.12, scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  if (reduce) return;
+
+  // ===== Judul per kata =====
+  document.querySelectorAll('[data-split]').forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="word">${w}</span>`).join(' ');
+    gsap.to(el.querySelectorAll('.word'), {
+      opacity: 1, y: 0, stagger: 0.09, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reverse' }
+    });
+  });
+
+  // ===== Teks Arab: muncul kata per kata =====
+  document.querySelectorAll('.arab').forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="aw">${w}</span>`).join(' ');
+    gsap.from(el.querySelectorAll('.aw'), {
+      opacity: 0, y: 16, filter: 'blur(6px)', stagger: 0.05, duration: .7, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 85%' }
+    });
+  });
+
+  // ===== Kartu muncul saat scroll =====
+  document.querySelectorAll('[data-card]').forEach(el => {
+    if (el.closest('.tree')) return;
+    gsap.from(el, {
+      opacity: 0, y: 40, duration: 0.8, ease: 'power2.out',
+      scrollTrigger: { trigger: el, start: 'top 90%' }
+    });
+  });
+
+  // ===== Garis pohon sanad tumbuh saat terlihat =====
+
+
+  // ===== Kartu: efek tilt 3D & sorotan mengikuti kursor =====
+  document.querySelectorAll('.card').forEach(el => {
+    gsap.set(el, { transformPerspective: 900 });
+    const rx = gsap.quickTo(el, 'rotationX', { duration: .4, ease: 'power2.out' });
+    const ry = gsap.quickTo(el, 'rotationY', { duration: .4, ease: 'power2.out' });
+    const lift = gsap.quickTo(el, 'y', { duration: .4, ease: 'power2.out' });
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      ry((px - .5) * 6); rx((.5 - py) * 6);
+      el.style.setProperty('--mx', (px * 100) + '%');
+      el.style.setProperty('--my', (py * 100) + '%');
+    });
+    el.addEventListener('pointerenter', () => lift(-4));
+    el.addEventListener('pointerleave', () => { rx(0); ry(0); lift(0); });
+  });
+
+  // ===== Aktivitas: panel buka-tutup dengan animasi =====
+  document.querySelectorAll('#hadith-acts .pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const panel = btn.parentElement.querySelector('.act-panel');
+      const open = panel.hasAttribute('hidden');
+      document.querySelectorAll('#hadith-acts .pill').forEach(b => { if (b !== btn) b.classList.remove('active'); });
+      document.querySelectorAll('#hadith-acts .act-panel').forEach(p => { if (p !== panel) p.setAttribute('hidden', ''); });
+      if (open) panel.removeAttribute('hidden'); else panel.setAttribute('hidden', '');
+      btn.classList.toggle('active', open);
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) gsap.from(panel, { opacity: 0, y: 12, duration: 0.4, ease: 'power2.out' });
+    });
+  });
+
+  // ===== Takeaway: nomor berputar masuk satu per satu =====
+  gsap.from('.takeaway .num', {
+    scale: 0, rotation: -180, duration: .6, stagger: .12, ease: 'back.out(1.7)',
+    scrollTrigger: { trigger: '.takeaway', start: 'top 80%' }
+  });
+
+  // ===== Judul 'Terima Kasih': klik untuk memunculkan pertanyaan animasi =====
+  const thanks = document.getElementById('thanks');
+  const ask = document.getElementById('ask');
+  const hint = document.getElementById('hint');
+  let shown = false;
+  thanks.addEventListener('click', () => {
+    if (shown) { ask.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    shown = true;
+    thanks.classList.add('done');
+    hint.hidden = true;
+    ask.removeAttribute('hidden');
+    gsap.from(ask.querySelectorAll('.q-card'), { opacity: 0, y: 30, stagger: .3, duration: .7, ease: 'power3.out' });
+    gsap.from(ask.querySelectorAll('.q-card .aw'), { opacity: 0, filter: 'blur(6px)', stagger: .05, duration: .6, delay: .2 });
+  });
+
+  // ===== Jalur Sanad: klik judul, pohon turun perlahan dari atas ke bawah =====
+  const sanadTitle = document.getElementById('sanad-title');
+  const treeEl = document.querySelector('.tree');
+  const treeHint = document.getElementById('tree-hint');
+  treeEl.classList.add('pending');
+  let treeShown = false;
+  sanadTitle.addEventListener('click', () => {
+    if (treeShown) return;
+    treeShown = true;
+    sanadTitle.classList.add('done');
+    treeHint.hidden = true;
+    treeEl.classList.remove('pending');
+    gsap.fromTo(treeEl.children, { opacity: 0, y: -80 }, { opacity: 1, y: 0, duration: 1.4, stagger: .45, ease: 'power1.out' });
+  });
+
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
